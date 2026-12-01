@@ -12,6 +12,8 @@ int Pop(struct cvor* p);
 int Queue(int x, struct cvor* p);
 int Dequeue(struct cvor* p);
 
+int Ispis(struct cvor* p);
+
 int main() {
 
 	struct cvor Head1, Head2;
@@ -29,6 +31,8 @@ int main() {
 
 	for (int i = 0; i < 4; i++) {
 		printf("%d\n", Pop(&Head1));
+		printf("Stanje nakon Pop: ");
+		Ispis(&Head1);
 	}
 
 	//----------
@@ -43,6 +47,8 @@ int main() {
 
 	for (int i = 0; i < 4; i++) {
 		printf("%d\n", Dequeue(&Head2));
+		printf("Stanje nakon Dequeue: ");
+		Ispis(&Head2);
 	}
 	
 
@@ -104,4 +110,15 @@ int Dequeue(struct cvor* p) {
 
 	return broj;
 
+}
+
+int Ispis(struct cvor* p) {
+	
+	while (p->Next != NULL) {
+		printf("%d ", p->Next->Element);
+		p = p->Next;
+	}
+
+	printf("\n");
+	return 0;
 }
